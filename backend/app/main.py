@@ -2,7 +2,7 @@ import os
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from app.routers import auth, spaces
+from app.routers import auth, spaces, timetable
 
 app = FastAPI(
     title="Campus Companion API",
@@ -26,6 +26,7 @@ app.add_middleware(
 app.include_router(auth.router)
 app.include_router(spaces.router)
 app.include_router(spaces.subjects_router)
+app.include_router(timetable.router)
 
 
 @app.get("/health")

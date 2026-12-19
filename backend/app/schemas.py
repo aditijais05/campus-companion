@@ -1,4 +1,5 @@
-from pydantic import BaseModel, EmailStr, Field
+from datetime import time
+from pydantic import BaseModel, EmailStr, Field, model_validator
 
 
 class RegisterIn(BaseModel):
@@ -59,3 +60,36 @@ class SubjectOut(BaseModel):
     required_percent: int
 
     model_config = {"from_attributes": True}    
+
+class SlotCreate(BaseModel):
+    subject_id: int
+    weekday: int = Field(ge=0, le=6)
+    start_time: time
+    end_time: time
+    room: str | None = Field(default=None, max_length=50)
+
+    @model_validator(mode="after")
+    def end_after_start(self):
+        if self.end_time <= self.start_time:
+            raise ValueError("end_time must be after start_time")
+        return self
+
+
+class SlotBulkIn(BaseModel):
+    slots: list[SlotCreate] = Field(min_length=1, max_length=100)
+
+
+class SlotOut(BaseModel):
+    id: int
+    subject_id: int
+    subject_name: str
+    weekday: int
+    start_time: time
+    end_time: time
+    room: str | None
+
+
+class TodayOut(BaseModel):
+    date: str
+    weekday: int
+    slots: list[SlotOut]    
