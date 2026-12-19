@@ -23,3 +23,39 @@ class UserOut(BaseModel):
     name: str
 
     model_config = {"from_attributes": True}
+
+class SpaceCreate(BaseModel):
+    name: str = Field(min_length=1, max_length=120)
+
+
+class JoinIn(BaseModel):
+    invite_code: str = Field(min_length=4, max_length=16)
+
+
+class SpaceOut(BaseModel):
+    id: int
+    name: str
+    invite_code: str
+    role: str
+
+
+class MemberOut(BaseModel):
+    user_id: int
+    name: str
+    role: str
+
+
+class SubjectCreate(BaseModel):
+    name: str = Field(min_length=1, max_length=120)
+    code: str | None = Field(default=None, max_length=30)
+    required_percent: int = Field(default=75, ge=1, le=100)
+
+
+class SubjectOut(BaseModel):
+    id: int
+    space_id: int
+    name: str
+    code: str | None
+    required_percent: int
+
+    model_config = {"from_attributes": True}    
